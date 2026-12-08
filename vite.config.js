@@ -6,4 +6,5 @@ import basicSsl from '@vitejs/plugin-basic-ssl';
 export default defineConfig({
   plugins: [basicSsl()],
   server: { host: false },
+  base: '/AR_VR_Home_Furnishing/',
 });
