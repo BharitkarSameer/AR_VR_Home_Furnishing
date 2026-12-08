@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#f5f2ed" />
     <title>Home Furnishing · See it in your room</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M3 10.5 12 4l9 6.5V20H3z%22 fill=%22%231f1d1a%22/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="/AR_VR_Home_Furnishing/assets/index-CBvyiCcy.js"></script>
-    <link rel="stylesheet" crossorigin href="/AR_VR_Home_Furnishing/assets/index-zyhJT73P.css">
+    <script type="module" crossorigin src="/AR_VR_Home_Furnishing/assets/index-BIBKPnFy.js"></script>
+    <link rel="stylesheet" crossorigin href="/AR_VR_Home_Furnishing/assets/index-BAamHi17.css">
   </head>
   <body>
     <div id="app"></div>
@@ -53,9 +53,16 @@
       </section>
 
       <div id="selection" class="hidden">
-        <span id="sel-name"></span>
+        <span class="sel-title"><span id="sel-name"></span><small id="sel-size"></small></span>
         <div class="dots" id="sel-colors"></div>
         <span class="divider"></span>
+        <span class="sizer" aria-label="Size">
+          <button class="icon-btn small" id="size-down" title="Smaller (−)" aria-label="Smaller">
+            <svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+          <span id="size-pct">100%</span>
+          <button class="icon-btn small" id="size-up" title="Bigger (+)" aria-label="Bigger">
+            <svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+        </span>
         <button class="icon-btn small" id="rot-l" title="Rotate left (Shift+R)" aria-label="Rotate left">
           <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
         <button class="icon-btn small" id="rot-r" title="Rotate right (R)" aria-label="Rotate right">
