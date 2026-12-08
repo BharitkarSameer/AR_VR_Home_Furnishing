@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#f5f2ed" />
+    <title>Home Furnishing · See it in your room</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M3 10.5 12 4l9 6.5V20H3z%22 fill=%22%231f1d1a%22/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- Everything visible over the 3D view. It is also the AR overlay. -->
+    <div id="ui">
+      <header class="bar">
+        <div class="wordmark">home<span>·</span>furnishing</div>
+        <div class="bar-actions">
+          <button class="icon-btn" id="view-toggle" title="Top view" aria-label="Toggle top view">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg>
+          </button>
+          <button class="icon-btn" id="room-btn" title="Room settings" aria-label="Room settings">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9 20v-6h6v6"/></svg>
+          </button>
+          <button class="pill-btn primary" id="ar-btn">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+            <span>View in your room</span>
+          </button>
+          <button class="pill-btn" id="ar-exit">Done</button>
+        </div>
+      </header>
+
+      <div id="toast" role="status"></div>
+
+      <section id="room-panel" class="panel hidden" aria-label="Room settings">
+        <div class="panel-head"><h3>Your room</h3><button class="icon-btn small" data-close aria-label="Close">✕</button></div>
+        <label class="field">Width <output id="w-out">5.0 m</output>
+          <input type="range" id="room-w" min="2.5" max="9" step="0.1" value="5" /></label>
+        <label class="field">Length <output id="d-out">4.0 m</output>
+          <input type="range" id="room-d" min="2.5" max="9" step="0.1" value="4" /></label>
+        <div class="field">Floor<div class="chips" id="floor-chips"></div></div>
+        <div class="field">Walls<div class="dots" id="wall-dots"></div></div>
+        <button class="text-btn danger" id="clear-room">Clear all furniture</button>
+      </section>
+
+      <section id="ar-info" class="panel hidden">
+        <div class="panel-head"><h3>See it in your room</h3><button class="icon-btn small" data-close aria-label="Close">✕</button></div>
+        <p>Open this page on your phone, point the camera at the floor, and tap to place furniture at real size.</p>
+        <p class="muted">Works in Chrome on Android, and in Safari on iPhone (one item or your whole layout at a time).</p>
+      </section>
+
+      <div id="selection" class="hidden">
+        <span id="sel-name"></span>
+        <div class="dots" id="sel-colors"></div>
+        <span class="divider"></span>
+        <button class="icon-btn small" id="rot-l" title="Rotate left (Shift+R)" aria-label="Rotate left">
+          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
+        <button class="icon-btn small" id="rot-r" title="Rotate right (R)" aria-label="Rotate right">
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></button>
+        <button class="icon-btn small" id="dup" title="Duplicate" aria-label="Duplicate">
+          <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+        <button class="icon-btn small danger" id="del" title="Remove (Delete)" aria-label="Remove">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+      </div>
+
+      <nav id="dock" aria-label="Furniture catalog">
+        <div class="chips" id="cats"></div>
+        <div id="items"></div>
+      </nav>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
