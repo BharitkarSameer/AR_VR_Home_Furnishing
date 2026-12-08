@@ -506,7 +506,9 @@ scene.add(shadowCatcher);
 let hitSource = null;
 let xrSession = null;
 let webxrAR = false;
-const quickLook = document.createElement('a').relList?.supports?.('ar');
+// inside an embedded/sandboxed frame the camera and AR viewers are blocked
+const embedded = window.self !== window.top;
+const quickLook = !embedded && document.createElement('a').relList?.supports?.('ar');
 
 const controller = renderer.xr.getController(0);
 controller.addEventListener('select', () => {
@@ -669,5 +671,6 @@ buildDock(renderThumbnails());
 measureDock();
 load();
 fitShadow();
-navigator.xr?.isSessionSupported('immersive-ar').then((ok) => { webxrAR = ok; }).catch(() => {});
+if (embedded) $('ar-info').querySelector('p').textContent = 'AR needs the camera, which this preview link cannot use. Run the app from your laptop (npm run dev:phone) and open it on your phone to place furniture in your real room.';
+else navigator.xr?.isSessionSupported('immersive-ar').then((ok) => { webxrAR = ok; }).catch(() => {});
 setTimeout(() => toast('Tap an item below to add it. Drag furniture to move it.', 4000), 600);
